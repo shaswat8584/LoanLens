@@ -5,7 +5,9 @@ import joblib
 import pandas as pd
 import streamlit as st
 
-MODEL_PATH = Path(__file__).resolve().parent / "loanlens_model.joblib"
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / "loanlens_model.joblib"
+FAVICON_PATH = BASE_DIR / "favicon.svg"
 
 
 @st.cache_resource
@@ -13,7 +15,11 @@ def load_model():
     return joblib.load(MODEL_PATH)
 
 
-st.set_page_config(page_title="LoanLens", layout="centered")
+st.set_page_config(
+    page_title="LoanLens",
+    page_icon=str(FAVICON_PATH) if FAVICON_PATH.exists() else None,
+    layout="centered",
+)
 st.title("LoanLens — Loan Approval Predictor")
 st.caption("Logistic Regression with squared Credit Score & DTI Ratio features")
 
