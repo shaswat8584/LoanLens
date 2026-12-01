@@ -21,7 +21,7 @@ st.set_page_config(
     layout="centered",
 )
 st.title("LoanLens — Loan Approval Predictor")
-st.caption("Logistic Regression with squared Credit Score & DTI Ratio features")
+st.caption("Gaussian Naive Bayes with squared Credit Score & DTI Ratio features")
 
 model = load_model()
 

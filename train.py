@@ -1,13 +1,13 @@
-"""Train and export the LoanLens preprocessing + Logistic Regression pipeline."""
+"""Train and export the LoanLens preprocessing + Gaussian Naive Bayes pipeline."""
 
 from pathlib import Path
 import joblib
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
 from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
 
@@ -62,7 +62,7 @@ def build_pipeline() -> Pipeline:
     return Pipeline([
         ("prep", preprocessor),
         ("scaler", StandardScaler()),
-        ("clf", LogisticRegression(max_iter=1000)),
+        ("clf", GaussianNB()),
     ])
 
 
